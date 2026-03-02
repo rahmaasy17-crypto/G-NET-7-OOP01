@@ -64,13 +64,13 @@ namespace ConsoleApp1
         }
     }
     class Ticket {
-        public string _MovieName;
-        public TicketType _Type;
-        public SeatLocation _Seat;
-        //or
-        //public string MovieName { get; set; }
-        //public TicketType Type { get; set; }
-        //public SeatLocation _Seat { get; set; }
+        private string _MovieName;
+        private TicketType _Type;
+        private SeatLocation _Seat;
+     //  or
+       // public string MovieName { get; set; }
+       // public TicketType Type { get; set; }
+       // public SeatLocation _Seat { get; set; }
         private double _Price;
         public double Price
         {
@@ -98,7 +98,7 @@ namespace ConsoleApp1
         public double CalcTotal(double taxPercent ) { return _Price + (_Price * taxPercent / 100); }
         public void ApplyDiscount(double discountAmount,out double discount_value )
         {
-            if (discountAmount > 0 && discountAmount <= _Price)
+            if (discountAmount > 0 && discountAmount <= _Price)  // deducts it from Price and sets discountAmount to 0 (consumed). Otherwise, the discount stays unchanged.
             {
                 _Price -= discountAmount;
                 discount_value = 0;
@@ -123,7 +123,7 @@ namespace ConsoleApp1
        
                }
 
-        // deducts it from Price and sets discountAmount to 0 (consumed). Otherwise, the discount stays unchanged.
+       
     }
     #endregion
 
